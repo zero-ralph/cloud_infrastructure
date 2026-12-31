@@ -52,7 +52,7 @@ resource "azurerm_storage_container" "personalStorageContainer" {
 }
 
 resource "azurerm_key_vault" "personalKeyVault" {
-  name                        = "personalkeyvault"
+  name                        = "personalkeyvault${random_string.acrSuffix.result}"
   location                    = data.azurerm_resource_group.mainRG.location
   resource_group_name         = data.azurerm_resource_group.mainRG.name
   rbac_authorization_enabled  = false
