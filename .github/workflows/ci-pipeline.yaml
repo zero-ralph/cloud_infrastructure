@@ -43,6 +43,8 @@ jobs:
         run: terraform validate
 
       - name: Plan
+        env:
+          TF_VAR_kv_linked_secret_value: ${{ secrets.KV_LINKED_SECRET_VALUE }}
         run: terraform plan -input=false -out=tfplan
 
       - name: Apply
