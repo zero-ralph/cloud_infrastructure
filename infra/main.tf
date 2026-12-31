@@ -76,8 +76,9 @@ resource "azurerm_role_assignment" "kv_admin_owner" {
 }
 
 module "secrets" {
-  source = "./modules/key_vault"
-  key_vault_id = azurerm_key_vault.personalKeyVault.id
+  source                 = "./modules/key_vault"
+  key_vault_id           = azurerm_key_vault.personalKeyVault.id
+  kv_linked_secret_value = var.kv_linked_secret_value
 }
 
 # Let Github action login as sp-github 
