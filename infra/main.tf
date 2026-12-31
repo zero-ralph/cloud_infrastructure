@@ -4,13 +4,13 @@ data "azurerm_resource_group" "mainRG" {
   name = "main"
 }
 
-data "azuread_application" "github" {
-  client_id = "5b9e6d49-a7ae-4433-966b-1b9c441a8850"
-}
-
-data "azuread_service_principal" "github" {
-  client_id = data.azuread_application.github.client_id
-}
+#data "azuread_application" "github" {
+#  client_id = "5b9e6d49-a7ae-4433-966b-1b9c441a8850"
+#}
+#
+#data "azuread_service_principal" "github" {
+#  client_id = data.azuread_application.github.client_id
+#}
 
 resource "random_string" "acrSuffix" {
   length  = 6
@@ -52,7 +52,7 @@ resource "azurerm_storage_container" "personalStorageContainer" {
 }
 
 resource "azurerm_key_vault" "personalKeyVault" {
-  name                        = "personalKeyVault"
+  name                        = "personalkeyvault"
   location                    = data.azurerm_resource_group.mainRG.location
   resource_group_name         = data.azurerm_resource_group.mainRG.name
   rbac_authorization_enabled  = false
