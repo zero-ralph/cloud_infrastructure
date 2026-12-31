@@ -64,15 +64,15 @@ resource "azurerm_key_vault" "personalKeyVault" {
 }
 
 resource "azurerm_role_assignment" "kv_admin_sp" {
-  scope                       = azurerm_key_vault.personalKeyVault.id
-  role_definition_name        = "Key Vault Administrator"
-  principal_id                = data.azurerm_client_config.current.object_id
+  scope                = azurerm_key_vault.personalKeyVault.id
+  role_definition_name = "Key Vault Administrator"
+  principal_id         = data.azurerm_client_config.current.object_id
 }
 
 resource "azurerm_role_assignment" "kv_admin_owner" {
-  scope                       = azurerm_key_vault.personalKeyVault.id
-  role_definition_name        = "Key Vault Administrator"
-  principal_id                = "f7ff72d8-ffc6-49ee-90e7-656f046e9e9a"
+  scope                = azurerm_key_vault.personalKeyVault.id
+  role_definition_name = "Key Vault Administrator"
+  principal_id         = "f7ff72d8-ffc6-49ee-90e7-656f046e9e9a"
 }
 
 
