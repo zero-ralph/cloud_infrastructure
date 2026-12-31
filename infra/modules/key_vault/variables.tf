@@ -8,3 +8,9 @@ variable "kv_linked_secret_value" {
   type        = string
   sensitive   = true
 }
+
+variable "kv_tin_secret_value" {
+  description = "TIN"
+  type = string
+  sensitive = true
+}

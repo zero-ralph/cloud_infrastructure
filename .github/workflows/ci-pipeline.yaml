@@ -45,9 +45,11 @@ jobs:
       - name: Plan
         env:
           TF_VAR_kv_linked_secret_value: ${{ secrets.KV_LINKED_SECRET_VALUE }}
+          TF_VAR_kv_tin_secret_value: ${{ GOVERNMENT_ID_TIN }}
         run: terraform plan -input=false -out=tfplan
 
       - name: Apply
         env:
           TF_VAR_kv_linked_secret_value: ${{ secrets.KV_LINKED_SECRET_VALUE }}
+          TF_VAR_kv_tin_secret_value: ${{ GOVERNMENT_ID_TIN }}
         run: terraform apply -input=false tfplan
