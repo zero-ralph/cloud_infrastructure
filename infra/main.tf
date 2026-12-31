@@ -75,6 +75,10 @@ resource "azurerm_role_assignment" "kv_admin_owner" {
   principal_id         = "f7ff72d8-ffc6-49ee-90e7-656f046e9e9a"
 }
 
+module "secrets" {
+  source = "./modules/key_vault"
+  key_vault_id = azurerm_key_vault.personalKeyVault.id
+}
 
 # Let Github action login as sp-github 
 #resource "azuread_application_federated_identity_credential" "website" {
