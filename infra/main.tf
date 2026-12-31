@@ -19,14 +19,14 @@ resource "random_string" "acrSuffix" {
 
 
 
-resource "azurerm_container_registry" "acr" {
-  name                    = "acr${random_string.acrSuffix.result}"
-  resource_group_name     = data.azurerm_resource_group.mainRG.name
-  location                = data.azurerm_resource_group.mainRG.location
-  sku                     = "Basic"
-  admin_enabled           = false
-  zone_redundancy_enabled = false
-}
+#resource "azurerm_container_registry" "acr" {
+#  name                    = "acr${random_string.acrSuffix.result}"
+#  resource_group_name     = data.azurerm_resource_group.mainRG.name
+#  location                = data.azurerm_resource_group.mainRG.location
+#  sku                     = "Basic"
+#  admin_enabled           = false
+#  zone_redundancy_enabled = false
+#}
 
 resource "azurerm_storage_account" "personalStorageAccount" {
   name                            = "personalstorage${random_string.acrSuffix.result}"
@@ -49,18 +49,49 @@ resource "azurerm_storage_container" "personalStorageContainer" {
   container_access_type = "private"
 }
 
-# Let Github action login as sp-github 
-resource "azuread_application_federated_identity_credential" "website" {
-  application_id = data.azuread_application.github.id
-  display_name = "github-website"
-  issuer = "https://token.actions.githubusercontent.com"
-  subject = "repo:zero-ralph@17931218/website@1429953392:ref:refs/heads/main"
-  audiences = ["api://AzureADTokenExchange"]
+resource "azurerm_key_vault" "personalKeyVault" {
+  name = "personalKeyVault"
+  location = data.azurerm_resource_group.mainRG.location
+  resource_group_name = data.azurerm_resource_group.mainRG.name
+  rbac_authorization_enabled = false
+  enabled_for_disk_encryption = true
+  tenant_id                   = data.azurerm_client_config.current.tenant_id
+  soft_delete_retention_days  = 7
+  purge_protection_enabled    = false
+
+  sku_name = "standard"
+
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = data.azurerm_client_config.current.object_id
+
+    key_permissions = [
+      "Get",
+    ]
+
+    secret_permissions = [
+      "Get",
+    ]
+
+    storage_permissions = [
+      "Get",
+    ]
+  }
 }
 
+# Let Github action login as sp-github 
+#resource "azuread_application_federated_identity_credential" "website" {
+#  application_id = data.azuread_application.github.id
+#  display_name = "github-website"
+#  issuer = "https://token.actions.githubusercontent.com"
+#  subject = "repo:zero-ralph@17931218/website@1429953392:ref:refs/heads/main"
+#  audiences = ["api://AzureADTokenExchange"]
+#}
+
 # Allow it to push in ACR 
-resource "azurerm_role_assignment" "website_acr_push" {
-  scope = azurerm_container_registry.acr.id
-  role_definition_name = "AcrPush"
-  principal_id = data.azuread_service_principal.github.object_id
-}
+#resource "azurerm_role_assignment" "website_acr_push" {
+#  scope = azurerm_container_registry.acr.id
+#  role_definition_name = "AcrPush"
+#  principal_id = data.azuread_service_principal.github.object_id
+#}
+
