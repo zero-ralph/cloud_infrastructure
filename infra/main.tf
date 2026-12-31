@@ -67,14 +67,26 @@ resource "azurerm_key_vault" "personalKeyVault" {
 
     key_permissions = [
       "Get",
+      "List",
+      "Write",
+      "Delete",
+      "Action",
     ]
 
     secret_permissions = [
       "Get",
+      "List",
+      "Write",
+      "Delete",
+      "Action",
     ]
 
     storage_permissions = [
       "Get",
+      "List",
+      "Write",
+      "Delete",
+      "Action",
     ]
   }
 }
