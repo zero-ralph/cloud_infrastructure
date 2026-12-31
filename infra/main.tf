@@ -61,35 +61,20 @@ resource "azurerm_key_vault" "personalKeyVault" {
   soft_delete_retention_days  = 7
   purge_protection_enabled    = false
   sku_name                    = "standard"
-  access_policy {
-    tenant_id = data.azurerm_client_config.current.tenant_id
-    object_id = data.azurerm_client_config.current.object_id
-
-    key_permissions = [
-      "Get",
-      "List",
-      "Create",
-      "Update",
-      "Delete",
-      "Recover",
-      "Backup"
-    ]
-
-    secret_permissions = [
-      "Get",
-      "List",
-      "Set",
-      "Delete"
-    ]
-
-    storage_permissions = [
-      "Get",
-      "List",
-      "Set",
-      "Delete"
-    ]
-  }
 }
+
+resource "azurerm_role_assignment" "kv_admin_sp" {
+  scope                       = azurerm_key_vault.personalKeyVault.id
+  role_definition_name        = "Key Vault Administrator"
+  principal_id                = data.azurerm_client_config.current.object_id
+}
+
+resource "azurerm_role_assignment" "kv_admin_owner" {
+  scope                       = azurerm_key_vault.personalKeyVault.id
+  role_definition_name        = "Key Vault Administrator"
+  principal_id                = "f7ff72d8-ffc6-49ee-90e7-656f046e9e9a"
+}
+
 
 # Let Github action login as sp-github 
 #resource "azuread_application_federated_identity_credential" "website" {
