@@ -36,19 +36,19 @@ resource "azurerm_key_vault_secret" "government_id_mp2" {
 }
 
 resource "azurerm_key_vault_secret" "housing_loan" {
-  name         = "housing_loan"
+  name         = "housingLoan"
   value        = var.kv_housing_loan_secret_value
   key_vault_id = var.key_vault_id
 }
 
 resource "azurerm_key_vault_secret" "sunlife_ralph" {
-  name         = "sunlife_ralph"
+  name         = "sunlifeRalph"
   value        = var.kv_sunlife_ralph_secret_value
   key_vault_id = var.key_vault_id
 }
 
 resource "azurerm_key_vault_secret" "sunlife_lana" {
-  name         = "sunlife_lana"
+  name         = "sunlifeLana"
   value        = var.kv_sunlife_lana_secret_value
   key_vault_id = var.key_vault_id
 }
