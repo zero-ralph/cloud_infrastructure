@@ -79,7 +79,19 @@ module "secrets" {
   source                 = "./modules/key_vault"
   key_vault_id           = azurerm_key_vault.personalKeyVault.id
   kv_linked_secret_value = var.kv_linked_secret_value
+  kv_tin_secret_value = var.kv_tin_secret_value
+  kv_sss_secret_value    = var.kv_sss_secret_value
+  kv_philhealth_secret_value = var.kv_philhealth_secret_value
+  kv_pagibig_secret_value = var.kv_pagibig_secret_value
+  kv_mp2_secret_value = var.kv_mp2_secret_value
+  kv_housing_loan_secret_value = var.kv_housing_loan_secret_value
+  kv_sunlife_ralph_secret_value = var.kv_sunlife_ralph_secret_value
+  kv_sunlife_lana_secret_value = var.kv_sunlife_lana_secret_value
+  kv_smart_secret_value = var.kv_smart_secret_value
+  kv_converge_secret_value = var.kv_converge_secret_value
 }
+
+
 
 # Let Github action login as sp-github 
 #resource "azuread_application_federated_identity_credential" "website" {
