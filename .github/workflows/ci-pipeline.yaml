@@ -53,7 +53,7 @@ jobs:
           TF_VAR_kv_housing_loan_secret_value: ${{ secrets.HOUSING_LOAN }}
           TF_VAR_kv_sunlife_ralph_secret_value: ${{ secrets.SUNLIFE_RALPH }}
           TF_VAR_kv_sunlife_lana_secret_value: ${{ secrets.SUNLIFE_LANA }}"
-          TF_VAR_KV_smart_secret_value: ${{ secrets.SMART }}
+          TF_VAR_kv_smart_secret_value: ${{ secrets.SMART }}
           TF_VAR_kv_converge_secret_value: ${{ secrets.CONVERGE }}
         run: terraform plan -input=false -out=tfplan
 
@@ -68,7 +68,7 @@ jobs:
           TF_VAR_kv_housing_loan_secret_value: ${{ secrets.HOUSING_LOAN }}
           TF_VAR_kv_sunlife_ralph_secret_value: ${{ secrets.SUNLIFE_RALPH }}
           TF_VAR_kv_sunlife_lana_secret_value: ${{ secrets.SUNLIFE_LANA }}"
-          TF_VAR_KV_smart_secret_value: ${{ secrets.SMART }}
+          TF_VAR_kv_smart_secret_value: ${{ secrets.SMART }}
           TF_VAR_kv_converge_secret_value: ${{ secrets.CONVERGE }}
         run: terraform apply -input=false tfplan
 
